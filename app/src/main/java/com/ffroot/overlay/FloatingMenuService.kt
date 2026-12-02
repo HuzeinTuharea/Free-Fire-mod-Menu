@@ -330,7 +330,7 @@ class FloatingMenuService : Service() {
         thread {
             try {
                 Runtime.getRuntime().exec(arrayOf("su", "-c", "pkill -f $daemonDst")).waitFor()
-                val cmd = "cp -f "$daemonSrc" $daemonDst && chmod 755 $daemonDst && $daemonDst $targetPkg $w $h"
+                val cmd = "cp -f '$daemonSrc' $daemonDst && chmod 755 $daemonDst && $daemonDst $targetPkg $w $h"
                 daemonProcess = Runtime.getRuntime().exec(arrayOf("su", "-c", cmd))
             } catch (_: Exception) {}
         }
